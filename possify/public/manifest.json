@@ -1,6 +1,6 @@
 {
-  "name": "CentPOS — Kasir & Manajemen Toko",
-  "short_name": "CentPOS",
+  "name": "Possify — Kasir & Manajemen Toko",
+  "short_name": "Possify",
   "description": "Aplikasi kasir POS cloud dan manajemen bahan baku dengan dukungan mode offline.",
   "start_url": "/",
   "display": "standalone",

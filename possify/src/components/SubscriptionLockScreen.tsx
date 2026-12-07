@@ -56,7 +56,7 @@ export const SubscriptionLockScreen: React.FC<SubscriptionLockScreenProps> = ({
             Masa Aktif Toko Berakhir
           </h1>
           <p className="text-xs text-white/90">
-            {settings.storeName || 'Toko CentPOS'}
+            {settings.storeName || 'Toko Possify'}
           </p>
         </div>
 

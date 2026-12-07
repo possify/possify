@@ -45,6 +45,9 @@ const ADDON_DURATION_OPTIONS = [
   { months: 12, label: '1 Tahun', shortLabel: '365 Hari' },
 ] as const;
 
+const createMidtransOrderId = (code: string) =>
+  `CENTPOS-${code.toUpperCase().slice(0, 12)}-${Date.now()}`;
+
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -287,6 +290,8 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
     }
   }, [isOpen, clientKey, isProduction]);
 
+  const settingsStoreName = settings?.storeName;
+
   const activateAddonAfterPayment = useCallback(async () => {
     if (unlockedOnceRef.current) return;
     unlockedOnceRef.current = true;
@@ -328,7 +333,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
           isBundle && bundleItems
             ? {
                 storeCode,
-                storeName: storeName || settings?.storeName || 'CentPOS Store',
+                storeName: storeName || settingsStoreName || 'Possify Store',
                 ownerEmail,
                 durationMonths: storedMonths,
                 durationDays,
@@ -345,7 +350,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               }
             : {
                 storeCode,
-                storeName: storeName || settings?.storeName || 'CentPOS Store',
+                storeName: storeName || settingsStoreName || 'Possify Store',
                 ownerEmail,
                 addonCode: effectiveFeatureCode,
                 addonName: matchedFeature?.name || featureTitle || effectiveFeatureCode,
@@ -367,7 +372,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
     setTimeout(() => {
       onClose();
     }, 2000);
-  }, [activeMonths, bundleItems, effectiveFeatureCode, featureCode, featureTitle, isBundle, matchedFeature, onClose, onUnlock, settings?.storeName, storeName]);
+  }, [activeMonths, bundleItems, effectiveFeatureCode, featureCode, featureTitle, isBundle, matchedFeature, onClose, onUnlock, settingsStoreName, storeName]);
 
   const checkMidtransOrderStatus = useCallback(
     async (orderIdToCheck: string, options?: { silent?: boolean }) => {
@@ -471,7 +476,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   const handlePayWithMidtrans = async () => {
     setIsLoading(true);
     setErrorMessage(null);
-    const createdOrderId = `CENTPOS-${featureCode.toUpperCase().slice(0, 12)}-${Date.now()}`;
+    const createdOrderId = createMidtransOrderId(featureCode);
 
     try {
       const res = await fetch('/api/payment/midtrans/token', {
@@ -483,7 +488,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
           featureCodes: isBundle && bundleItems ? bundleItems.map((i) => i.code) : undefined,
           durationMonths: activeMonths,
           grossAmount: price,
-          storeName: storeName || settings?.storeName || 'CentPOS User',
+          storeName: storeName || settings?.storeName || 'Possify User',
           customerPhone: settings?.phone || '081234567890',
         }),
       });

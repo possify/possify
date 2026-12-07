@@ -107,6 +107,12 @@ export const KitchenControlView: React.FC<KitchenControlViewProps> = ({
   const [isLoadingOrders, setIsLoadingOrders] = useState(false);
   const [isSendingTest, setIsSendingTest] = useState(false);
   const [testNotice, setTestNotice] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 60000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     setFormData((prev) => ({
@@ -458,7 +464,7 @@ export const KitchenControlView: React.FC<KitchenControlViewProps> = ({
             <div className="flex-1 text-xs text-amber-900">
               <p className="font-bold">Setup Database KDS Diperlukan (1 Kali Saja)</p>
               <p className="mt-0.5 text-amber-800">
-                Salin SQL berikut lalu jalankan di <strong>Supabase SQL Editor</strong> proyek CentPOS Anda untuk membuat tabel{' '}
+                Salin SQL berikut lalu jalankan di <strong>Supabase SQL Editor</strong> proyek Possify Anda untuk membuat tabel{' '}
                 <code className="bg-amber-100 px-1 rounded">kitchen_orders</code> dan kolom PIN/Token KDS.
               </p>
             </div>
@@ -730,7 +736,7 @@ export const KitchenControlView: React.FC<KitchenControlViewProps> = ({
               {activeOrders.map((order) => {
                 const mins = Math.max(
                   0,
-                  Math.floor((Date.now() - new Date(order.createdAt).getTime()) / 60000)
+                  Math.floor((nowMs - new Date(order.createdAt).getTime()) / 60000)
                 );
                 return (
                   <div

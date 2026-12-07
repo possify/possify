@@ -279,7 +279,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <h1 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                 {settings.storeName}
               </h1>
-              <p className="text-[10px] text-slate-500 truncate">CentPOS Cloud</p>
+              <p className="text-[10px] text-slate-500 truncate">Possify Cloud</p>
             </div>
           </div>
         </div>
@@ -362,7 +362,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <h2 className="text-sm font-bold text-slate-900 leading-tight">
                 {settings.storeName}
               </h2>
-              <p className="text-xs text-slate-500">CentPOS System</p>
+              <p className="text-xs text-slate-500">Possify System</p>
             </div>
           </div>
 
@@ -470,7 +470,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
           </div>
           <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-200/60">
-            <span>CentPOS v0.1</span>
+            <span>Possify v0.1</span>
             <span className="font-mono">{time || '00:00:00'}</span>
           </div>
         </div>
@@ -678,7 +678,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
           </div>
           <div className="flex items-center justify-between text-[10px] text-slate-400 px-1">
-            <span>CentPOS Cloud</span>
+            <span>Possify Cloud</span>
             <span className="font-mono">{time || '00:00:00'}</span>
           </div>
         </div>

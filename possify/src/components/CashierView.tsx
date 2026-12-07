@@ -1021,6 +1021,8 @@ export const CashierView: React.FC<CashierViewProps> = ({
 
   const barcodeInputRef = useRef<HTMLInputElement>(null);
 
+  const customCategories = settings?.customCategories;
+
   const categories: Category[] = useMemo(() => {
     const used = new Set(products.map((p) => p.category).filter(Boolean));
     const ordered = Array.from(
@@ -1030,12 +1032,12 @@ export const CashierView: React.FC<CashierViewProps> = ({
         'Snack',
         'Sembako',
         'Lainnya',
-        ...(settings?.customCategories || []),
+        ...(customCategories || []),
         ...Array.from(used),
       ])
     ).filter((cat) => used.has(cat));
     return ['Semua', ...ordered];
-  }, [products, settings?.customCategories]);
+  }, [products, customCategories]);
 
   React.useEffect(() => {
     if (selectedCategory !== 'Semua' && !categories.includes(selectedCategory)) {
@@ -3399,7 +3401,7 @@ export const CashierView: React.FC<CashierViewProps> = ({
               {paymentMethod === 'TRANSFER' && !isOfflineMode && (
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs">
                   <p className="font-semibold text-slate-700">Bank Transfer / EDC Toko:</p>
-                  <p className="text-slate-600">BCA: 876-0123-999 a.n CentPOS Toko</p>
+                  <p className="text-slate-600">BCA: 876-0123-999 a.n Possify Toko</p>
                   <p className="text-slate-600">Mandiri: 137-00-9988-1234</p>
                 </div>
               )}

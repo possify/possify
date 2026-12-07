@@ -514,7 +514,7 @@ function OrderPageContent() {
                   : 'Pesan Mandiri dari Meja'}
               </p>
               <h1 className="text-lg font-extrabold tracking-tight truncate">
-                {store?.storeName || 'CentPOS'}
+                {store?.storeName || 'Possify'}
               </h1>
             </div>
             {isTakeawayQr ? (

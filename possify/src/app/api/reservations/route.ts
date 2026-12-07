@@ -161,7 +161,7 @@ export async function POST(request: Request) {
     }
 
     // Normalisasi Pre-Order Menu dari tabel products + terapkan promo menu otomatis jika aktif
-    let preOrderItems: ReservationPreOrderItem[] = [];
+    const preOrderItems: ReservationPreOrderItem[] = [];
     let preOrderTotal = 0;
     const appliedPromoIds: string[] = [];
 

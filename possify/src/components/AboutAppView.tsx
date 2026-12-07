@@ -63,7 +63,7 @@ export const AboutAppView: React.FC<AboutAppViewProps> = ({
               <span>Tentang Aplikasi</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              CentPOS — Sistem Kasir &amp; Operasional Toko
+              Possify — Sistem Kasir &amp; Operasional Toko
             </h2>
             <p className="text-sm text-emerald-100 leading-relaxed">
               Aplikasi Point of Sale (POS) modern untuk mengelola transaksi kasir, stok bahan baku,
@@ -99,7 +99,7 @@ export const AboutAppView: React.FC<AboutAppViewProps> = ({
           <div className="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-slate-500">Nama Toko</span>
-              <span className="font-bold text-slate-800 truncate">{storeName || 'CentPOS Store'}</span>
+              <span className="font-bold text-slate-800 truncate">{storeName || 'Possify Store'}</span>
             </div>
             {storeId && (
               <div className="flex items-center justify-between gap-2">
@@ -138,7 +138,7 @@ export const AboutAppView: React.FC<AboutAppViewProps> = ({
       <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
         <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
           <Layers className="w-5 h-5 text-emerald-600" />
-          Fitur Utama CentPOS
+          Fitur Utama Possify
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">

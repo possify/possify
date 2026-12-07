@@ -86,7 +86,7 @@ export async function POST(request: Request) {
     let dataResult: any = null;
 
     if (isRealUuid) {
-      let { data, error } = await supabase
+      const { data, error } = await supabase
         .from('products')
         .upsert({ id: body.id, ...payload })
         .select()
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
         dataResult = data;
       }
     } else {
-      let { data, error } = await supabase
+      const { data, error } = await supabase
         .from('products')
         .insert(payload)
         .select()

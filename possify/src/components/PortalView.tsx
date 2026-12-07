@@ -377,11 +377,11 @@ export const PortalView: React.FC<PortalViewProps> = ({
                   Tentang Aplikasi
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
-                  CentPOS v0.1.0
+                  Possify v0.1.0
                 </span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Informasi versi aplikasi CentPOS, ringkasan fitur utama kasir &amp; operasional toko, serta status koneksi sistem.
+                Informasi versi aplikasi Possify, ringkasan fitur utama kasir &amp; operasional toko, serta status koneksi sistem.
               </p>
             </div>
 

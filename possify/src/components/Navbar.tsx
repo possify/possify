@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Online
                 </span>
               </div>
-              <p className="text-xs text-slate-500">CentPOS Cloud System</p>
+              <p className="text-xs text-slate-500">Possify Cloud System</p>
             </div>
           </button>
 

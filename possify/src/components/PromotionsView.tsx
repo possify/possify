@@ -393,7 +393,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div className="bg-gradient-to-br from-rose-600 via-pink-600 to-orange-600 p-6 sm:p-8 text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4">
-              <Lock className="w-3.5 h-3.5" /> Add-On Premium CentPOS
+              <Lock className="w-3.5 h-3.5" /> Add-On Premium Possify
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               Promosi, Voucher &amp; Event
@@ -575,7 +575,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({
             <div>
               <p className="font-bold">Tabel Supabase `store_promotions` Belum Dibuat</p>
               <p className="text-amber-800 mt-0.5">
-                Salin SQL ini dan jalankan sekali di Supabase SQL Editor proyek CentPOS Anda agar promo &amp; voucher bisa tersimpan.
+                Salin SQL ini dan jalankan sekali di Supabase SQL Editor proyek Possify Anda agar promo &amp; voucher bisa tersimpan.
               </p>
             </div>
           </div>
@@ -1068,7 +1068,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({
         onClose={() => setWaTargetPromo(null)}
         promotion={waTargetPromo}
         storeId={activeStoreId}
-        storeName={settings?.storeName || 'CentPOS Toko'}
+        storeName={settings?.storeName || 'Possify Toko'}
         isOffline={isOfflineMode}
       />
     </div>

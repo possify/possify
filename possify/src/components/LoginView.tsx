@@ -38,8 +38,8 @@ const DEMO_QUICK_USERS: (AuthUser & { password?: string })[] = [
   {
     id: 'demo-owner',
     store_id: 'default-store',
-    display_name: 'Owner CentPOS (Demo)',
-    name: 'Owner CentPOS (Demo)',
+    display_name: 'Owner Possify (Demo)',
+    name: 'Owner Possify (Demo)',
     email: 'owner@centpos.id',
     role: 'owner',
     pin: '1234',
@@ -827,7 +827,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ settings, onLogin }) => {
             CP
           </div>
 
-          <h1 className="text-xl font-bold tracking-tight">CentPOS</h1>
+          <h1 className="text-xl font-bold tracking-tight">Possify</h1>
           <p className="text-emerald-100 text-xs mt-1 flex items-center justify-center gap-1.5">
             <Store className="w-3.5 h-3.5" />
             <span>Sistem Kasir Point of Sale (POS)</span>
@@ -846,7 +846,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ settings, onLogin }) => {
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 {forgotStep === 'email'
-                  ? 'Masukkan email akun CentPOS Anda untuk menerima kode OTP'
+                  ? 'Masukkan email akun Possify Anda untuk menerima kode OTP'
                   : forgotStep === 'otp'
                   ? 'Masukkan 6 digit kode OTP yang dikirim ke email Anda'
                   : 'Buat Kata Sandi dan/atau PIN baru untuk akun Anda'}
@@ -1900,7 +1900,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ settings, onLogin }) => {
 
       <div className="mt-4 text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-        <span>CentPOS Cloud Database & Local Persistence</span>
+        <span>Possify Cloud Database & Local Persistence</span>
       </div>
     </div>
   );

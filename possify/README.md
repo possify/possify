@@ -1,4 +1,4 @@
-# CentPOS - Modern Cloud Point of Sale (POS)
+# Possify - Modern Cloud Point of Sale (POS)
 
 Aplikasi Kasir (Point of Sale) modern, responsif, offline-tolerant, dan siap langsung di-hosting di **Vercel** secara gratis.
 
@@ -36,9 +36,10 @@ Aplikasi Kasir (Point of Sale) modern, responsif, offline-tolerant, dan siap lan
 
 ## 💻 Menjalankan di Lokal (Development)
 
-1. Masuk ke folder project:
+1. Masuk ke folder project dan install dependencies:
    ```bash
-   cd C:\Users\user\Develop\CentPos
+   cd possify
+   npm install
    ```
 
 2. Jalankan development server:
@@ -59,8 +60,8 @@ Aplikasi Kasir (Point of Sale) modern, responsif, offline-tolerant, dan siap lan
 Buka terminal dan jalankan perintah berikut:
 ```bash
 git add .
-git commit -m "feat: setup CentPOS ready for Vercel deployment"
-git remote add origin https://github.com/USERNAME_ANDA/CentPos.git
+git commit -m "feat: setup Possify ready for Vercel deployment"
+git remote add origin https://github.com/USERNAME_ANDA/possify.git
 git branch -M main
 git push -u origin main
 ```
@@ -69,11 +70,11 @@ git push -u origin main
 ### Langkah 2: Deploy di Vercel
 1. Kunjungi [vercel.com](https://vercel.com) dan login menggunakan akun GitHub.
 2. Klik tombol **"Add New..."** lalu pilih **"Project"**.
-3. Pilih repository **CentPos** dari daftar repository GitHub Anda.
+3. Pilih repository **possify** dari daftar repository GitHub Anda.
 4. Klik **"Deploy"** (tanpa perlu mengubah pengaturan apa pun).
 5. Dalam 1-2 menit, aplikasi kasir Anda akan aktif di URL seperti:
    ```
-   https://centpos-xyz.vercel.app
+   https://possify-xyz.vercel.app
    ```
 
 ---

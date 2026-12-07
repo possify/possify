@@ -12,7 +12,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "CentPOS - Aplikasi Kasir Modern & Mudah di-Hosting",
+  title: "Possify - Aplikasi Kasir Modern & Mudah di-Hosting",
   description: "Aplikasi Point of Sale (POS) modern, cepat, responsif, dan siap di-hosting langsung di Vercel.",
   manifest: "/manifest.json",
   icons: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "CentPOS",
+    title: "Possify",
   },
 };
 

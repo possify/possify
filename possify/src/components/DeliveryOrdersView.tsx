@@ -119,6 +119,12 @@ export const DeliveryOrdersView: React.FC<DeliveryOrdersViewProps> = ({
   const [copiedSql, setCopiedSql] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 60000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     setFormData((prev) => ({
@@ -584,7 +590,7 @@ export const DeliveryOrdersView: React.FC<DeliveryOrdersViewProps> = ({
                 const isBusy = updatingOrderId === order.id;
                 const minsAgo = Math.max(
                   0,
-                  Math.floor((Date.now() - new Date(order.createdAt).getTime()) / 60000)
+                  Math.floor((nowMs - new Date(order.createdAt).getTime()) / 60000)
                 );
 
                 const statusBadge =

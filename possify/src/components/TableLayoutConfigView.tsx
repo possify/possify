@@ -293,7 +293,7 @@ export const TableLayoutConfigView: React.FC<TableLayoutConfigViewProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div className="bg-gradient-to-br from-indigo-700 via-violet-600 to-purple-700 p-6 sm:p-8 text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4">
-              <Lock className="w-3.5 h-3.5" /> Add-On Premium CentPOS
+              <Lock className="w-3.5 h-3.5" /> Add-On Premium Possify
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               Kelola Meja &amp; Kapasitas

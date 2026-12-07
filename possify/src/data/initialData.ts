@@ -1,7 +1,7 @@
 import { Ingredient, Product, StoreSettings } from '../types/pos';
 
 export const initialStoreSettings: StoreSettings = {
-  storeName: 'CentPOS Mart & Cafe',
+  storeName: 'Possify Mart & Cafe',
   address: 'Jl. Merdeka No. 45, Jakarta Pusat',
   phone: '0812-3456-7890',
   cashierName: 'Kasir Utama',

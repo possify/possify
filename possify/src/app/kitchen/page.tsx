@@ -266,7 +266,7 @@ function KitchenDisplayInner() {
         }
       } catch {
         if (active) {
-          setAuthError('Gagal terhubung ke server CentPOS. Periksa koneksi internet tablet dapur.');
+          setAuthError('Gagal terhubung ke server Possify. Periksa koneksi internet tablet dapur.');
         }
       } finally {
         if (active) setIsInitializing(false);
@@ -678,7 +678,7 @@ function KitchenDisplayInner() {
             </div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/25 text-amber-100 text-[10px] font-bold uppercase tracking-wider mb-1.5">
               <Flame className="w-3 h-3" />
-              <span>CentPOS Kitchen Display (KDS)</span>
+              <span>Possify Kitchen Display (KDS)</span>
             </div>
             <h1 className="text-xl font-extrabold text-white tracking-tight">
               {preflightInfo?.storeName || 'Pairing Layar Dapur'}

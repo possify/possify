@@ -683,7 +683,7 @@ END $$;`;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               storeCode: activeStoreId,
-              storeName: updated.storeName || 'CentPOS Store',
+              storeName: updated.storeName || 'Possify Store',
               ownerEmail: currentUser?.email || '',
               addons: unlockedFromRedirect.map((code) => ({
                 addonCode: code,
@@ -775,6 +775,8 @@ END $$;`;
     };
   }, [isClient, currentUser, activeStoreId]);
 
+  const syncPendingRef = useRef<(() => Promise<void>) | null>(null);
+
   // 1. Initial Load & Cloud Sync
   useEffect(() => {
     setIsClient(true);
@@ -803,7 +805,7 @@ END $$;`;
         setCloudStatus('connected');
         setSyncNotice('Koneksi internet terhubung kembali! Menyinkronkan data...');
         // Auto-sync immediately upon reconnecting
-        syncPendingTransactionsInternal();
+        void syncPendingRef.current?.();
       };
 
       const handleOffline = () => {
@@ -818,7 +820,7 @@ END $$;`;
       // Periodic check every 25 seconds if online and there are pending items
       const autoSyncInterval = setInterval(() => {
         if (navigator.onLine && getPendingQueue().length > 0) {
-          syncPendingTransactionsInternal();
+          void syncPendingRef.current?.();
         }
       }, 25000);
 
@@ -960,6 +962,10 @@ END $$;`;
       setTimeout(() => setSyncNotice(null), 6000);
     }
   };
+
+  useEffect(() => {
+    syncPendingRef.current = syncPendingTransactionsInternal;
+  });
 
   const handleManualSync = () => {
     syncPendingTransactionsInternal();
@@ -1329,7 +1335,7 @@ END $$;`;
           <div className="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl animate-pulse">
             CP
           </div>
-          <span className="text-sm font-semibold text-slate-600">Memuat CentPOS...</span>
+          <span className="text-sm font-semibold text-slate-600">Memuat Possify...</span>
         </div>
       </div>
     );
@@ -1376,7 +1382,7 @@ END $$;`;
           setSubscriptionInfo((prev) =>
             prev ? { ...prev, status: 'active', isExpired: false, daysLeft: 30 } : null
           );
-          setSyncNotice('Masa aktif CentPOS berhasil diperpanjang 1 bulan!');
+          setSyncNotice('Masa aktif Possify berhasil diperpanjang 1 bulan!');
         }}
         onRefreshStatus={refreshSubscriptionStatus}
         onLogout={handleLogout}
@@ -1789,16 +1795,16 @@ END $$;`;
         storeName={settings?.storeName}
         featureCode="pwa_offline"
         featureTitle="Offline Ready (PWA)"
-        featureDescription="Install CentPOS sebagai aplikasi Android/Desktop agar tetap bisa dibuka dan di-refresh tanpa internet."
+        featureDescription="Install Possify sebagai aplikasi Android/Desktop agar tetap bisa dibuka dan di-refresh tanpa internet."
         featureBenefits={[
-          'Install CentPOS di Laptop (Windows/Mac) maupun HP Android/iOS tanpa Play Store',
+          'Install Possify di Laptop (Windows/Mac) maupun HP Android/iOS tanpa Play Store',
           'Tetap bisa dibuka & di-refresh meskipun internet mati total',
           'Tampilan aplikasi penuh (standalone) tanpa bar URL browser',
           'Transaksi offline otomatis sinkron ke Cloud saat internet menyala kembali',
         ]}
       />
 
-      {/* Modal Pilih Durasi Perpanjangan Sewa CentPOS */}
+      {/* Modal Pilih Durasi Perpanjangan Sewa Possify */}
       {isRenewPickerOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 text-xs">
@@ -1806,7 +1812,7 @@ END $$;`;
               <div>
                 <h3 className="font-bold text-sm text-slate-900">Pilih Paket Perpanjangan</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">
-                  Perpanjang masa aktif sewa aplikasi CentPOS untuk toko Anda.
+                  Perpanjang masa aktif sewa aplikasi Possify untuk toko Anda.
                 </p>
               </div>
               <button
@@ -1871,7 +1877,7 @@ END $$;`;
                 }
               : null
           );
-          setSyncNotice(`Masa aktif CentPOS berhasil diperpanjang ${selectedRenewPlan.label}!`);
+          setSyncNotice(`Masa aktif Possify berhasil diperpanjang ${selectedRenewPlan.label}!`);
         }}
         settings={settings}
         storeName={settings?.storeName}
@@ -1890,7 +1896,7 @@ END $$;`;
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4 text-xs">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm text-slate-900">Pasang CentPOS (Offline Ready)</h3>
+              <h3 className="font-bold text-sm text-slate-900">Pasang Possify (Offline Ready)</h3>
               <button
                 onClick={() => setIsPwaGuideOpen(false)}
                 className="text-slate-400 hover:text-slate-600 font-bold"
@@ -1903,7 +1909,7 @@ END $$;`;
                 Fitur <b>Offline Ready (PWA)</b> sudah aktif di toko Anda. Untuk memasang ikon aplikasi ke perangkat ini:
               </p>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
-                <p><b>• Chrome / Edge (Laptop &amp; Android):</b> Klik ikon <b>Install</b> di ujung kanan kolom URL atau menu <b>⋮ → Install CentPOS</b>.</p>
+                <p><b>• Chrome / Edge (Laptop &amp; Android):</b> Klik ikon <b>Install</b> di ujung kanan kolom URL atau menu <b>⋮ → Install Possify</b>.</p>
                 <p><b>• iPhone / iPad (Safari):</b> Tap ikon <b>Share (↑)</b> lalu pilih <b>Add to Home Screen</b>.</p>
               </div>
             </div>

@@ -238,11 +238,12 @@ export async function PATCH(request: Request) {
         source: 'PAYROLL',
       };
 
-      let { data: expRow, error: expErr } = await supabase
+      const { data: initialExpRow, error: expErr } = await supabase
         .from('operational_expenses')
         .insert(expPayload)
         .select('id')
         .single();
+      let expRow = initialExpRow;
 
       if (expErr && expErr.message?.toLowerCase().includes('column')) {
         delete expPayload.source;

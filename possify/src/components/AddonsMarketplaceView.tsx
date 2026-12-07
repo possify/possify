@@ -327,7 +327,7 @@ const ADDON_CATALOG: AddonCatalogItem[] = [
     code: 'pwa_offline',
     title: 'Offline Ready (PWA)',
     description:
-      'Install CentPOS sebagai aplikasi Android/Desktop agar tetap bisa dibuka, transaksi, & catat shift saat internet mati.',
+      'Install Possify sebagai aplikasi Android/Desktop agar tetap bisa dibuka, transaksi, & catat shift saat internet mati.',
     defaultPrice: 79000,
     billingType: 'monthly',
     category: 'sales_system',
@@ -361,6 +361,12 @@ export const AddonsMarketplaceView: React.FC<AddonsMarketplaceViewProps> = ({
   const [pendingOrders, setPendingOrders] = useState<Record<string, string>>({});
   const [checkingOrderCode, setCheckingOrderCode] = useState<string | null>(null);
   const [pendingNoticeByCode, setPendingNoticeByCode] = useState<Record<string, string>>({});
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 60000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const businessType: BusinessType = settings?.businessType || 'general';
   const businessTypeLabel =
@@ -516,7 +522,7 @@ export const AddonsMarketplaceView: React.FC<AddonsMarketplaceViewProps> = ({
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 storeCode: resolvedStoreCode,
-                storeName: settings?.storeName || 'CentPOS Store',
+                storeName: settings?.storeName || 'Possify Store',
                 ownerEmail,
                 addonCode: item.code,
                 addonName: cmsMeta?.name || item.title,
@@ -713,7 +719,7 @@ export const AddonsMarketplaceView: React.FC<AddonsMarketplaceViewProps> = ({
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-emerald-600" />
-            <span>Add-On &amp; Ekstensi CentPOS</span>
+            <span>Add-On &amp; Ekstensi Possify</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             Aktifkan &amp; kelola fitur tambahan toko Anda ({activeCount} dari {ADDON_CATALOG.length} aktif).
@@ -851,7 +857,7 @@ export const AddonsMarketplaceView: React.FC<AddonsMarketplaceViewProps> = ({
                   const expMs = new Date(cmsStatus.expires_at).getTime();
                   const daysLeft = Math.max(
                     0,
-                    Math.ceil((expMs - Date.now()) / (24 * 60 * 60 * 1000))
+                    Math.ceil((expMs - nowMs) / (24 * 60 * 60 * 1000))
                   );
                   const dateText = new Date(cmsStatus.expires_at).toLocaleDateString('id-ID', {
                     day: '2-digit',

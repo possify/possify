@@ -246,7 +246,7 @@ export const PromoWaModal: React.FC<PromoWaModalProps> = ({
     // Nama toko
     ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText((storeName || 'CENTPOS TOKO').toUpperCase().slice(0, 32), 48, 68);
+    ctx.fillText((storeName || 'POSSIFY TOKO').toUpperCase().slice(0, 32), 48, 68);
 
     // Badge
     ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';

@@ -495,7 +495,7 @@ export const ReservationsView: React.FC<ReservationsViewProps> = ({
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div className="bg-gradient-to-br from-violet-700 via-violet-600 to-indigo-700 p-6 sm:p-8 text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-4">
-              <Lock className="w-3.5 h-3.5" /> Add-On Premium CentPOS
+              <Lock className="w-3.5 h-3.5" /> Add-On Premium Possify
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               Booking / Reservasi Meja + Pre-Order Menu
@@ -647,7 +647,7 @@ export const ReservationsView: React.FC<ReservationsViewProps> = ({
               <div className="text-xs sm:text-sm">
                 <p className="font-bold">Tabel Supabase `table_reservations` Belum Dijalankan</p>
                 <p className="text-amber-800 mt-0.5">
-                  Salin SQL di bawah ini dan jalankan sekali saja di Supabase SQL Editor proyek CentPOS Anda agar reservasi online & manual bisa tersimpan.
+                  Salin SQL di bawah ini dan jalankan sekali saja di Supabase SQL Editor proyek Possify Anda agar reservasi online & manual bisa tersimpan.
                 </p>
               </div>
             </div>

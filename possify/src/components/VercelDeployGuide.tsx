@@ -25,11 +25,11 @@ export const VercelDeployGuide: React.FC = () => {
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
-  const gitCommands = `cd C:\\Users\\user\\Develop\\CentPos
+  const gitCommands = `cd C:\\Develop\\possify\\possify
 git add .
-git commit -m "feat: initial CentPOS application ready for Vercel"
-# Buat repository baru di GitHub (misal: CentPos), lalu jalankan:
-git remote add origin https://github.com/USERNAME_ANDA/CentPos.git
+git commit -m "feat: initial Possify application ready for Vercel"
+# Buat repository baru di GitHub (misal: possify), lalu jalankan:
+git remote add origin https://github.com/USERNAME_ANDA/possify.git
 git branch -M main
 git push -u origin main`;
 
@@ -44,10 +44,10 @@ git push -u origin main`;
               100% Vercel & Cloud Ready
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Panduan Hosting CentPOS di Vercel
+              Panduan Hosting Possify di Vercel
             </h2>
             <p className="text-sm text-emerald-100 leading-relaxed">
-              Aplikasi CentPOS ini sudah dikonfigurasi secara lengkap untuk Next.js App Router dan Turbopack. Anda bisa langsung mempublikasikannya ke Vercel secara <b>gratis</b> dan dapat diakses dari mana saja via internet.
+              Aplikasi Possify ini sudah dikonfigurasi secara lengkap untuk Next.js App Router dan Turbopack. Anda bisa langsung mempublikasikannya ke Vercel secara <b>gratis</b> dan dapat diakses dari mana saja via internet.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ git push -u origin main`;
               Import di Vercel
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Login ke <b>vercel.com</b> dengan akun GitHub, klik <b>&quot;Add New... &gt; Project&quot;</b>, lalu pilih repository <b>CentPos</b> dan klik <b>Deploy</b>.
+              Login ke <b>vercel.com</b> dengan akun GitHub, klik <b>&quot;Add New... &gt; Project&quot;</b>, lalu pilih repository <b>possify</b> dan klik <b>Deploy</b>.
             </p>
           </div>
           <div className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl flex items-center gap-2">
@@ -113,7 +113,7 @@ git push -u origin main`;
               Buka di Kasir / Tablet
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Aplikasi Anda langsung aktif di link domain <code>https://centpos.vercel.app</code>. Bisa diakses dari Laptop kasir, Tablet Android, atau HP.
+              Aplikasi Anda langsung aktif di link domain <code>https://possify.vercel.app</code>. Bisa diakses dari Laptop kasir, Tablet Android, atau HP.
             </p>
           </div>
           <div className="text-[11px] font-semibold text-teal-800 bg-teal-50 p-2.5 rounded-xl flex items-center gap-2">
