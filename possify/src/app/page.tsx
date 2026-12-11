@@ -624,17 +624,21 @@ END $$;`;
       .filter(Boolean);
     let featureCode = params.get('addon_feature') || '';
 
-    if (!featureCode && batchFeatures.length === 0 && orderId.startsWith('CENTPOS-')) {
+    if (
+      !featureCode &&
+      batchFeatures.length === 0 &&
+      (orderId.startsWith('POSSIFY-') || orderId.startsWith('CENTPOS-'))
+    ) {
       if (orderId.includes('CUSTOM_CATEG')) featureCode = 'custom_categories';
       else if (orderId.includes('RAW_MATERIAL')) featureCode = 'raw_material_management';
       else if (orderId.includes('PWA_OFFLINE')) featureCode = 'pwa_offline';
       else if (orderId.includes('QR_TABLE')) featureCode = 'qr_table_order';
       else if (orderId.includes('QR_SELF_ORDE')) featureCode = 'qr_self_order';
       else if (orderId.includes('MULTI_USER')) featureCode = 'multi_user';
-      else if (orderId.includes('CENTPOS_3MON')) featureCode = 'centpos_3month_plan';
-      else if (orderId.includes('CENTPOS_6MON')) featureCode = 'centpos_6month_plan';
-      else if (orderId.includes('CENTPOS_YEAR')) featureCode = 'centpos_yearly_plan';
-      else if (orderId.includes('CENTPOS_MONT') || orderId.includes('MONTHLY_PLAN')) featureCode = 'centpos_monthly_plan';
+      else if (orderId.includes('POSSIFY_3MON') || orderId.includes('CENTPOS_3MON')) featureCode = 'possify_3month_plan';
+      else if (orderId.includes('POSSIFY_6MON') || orderId.includes('CENTPOS_6MON')) featureCode = 'possify_6month_plan';
+      else if (orderId.includes('POSSIFY_YEAR') || orderId.includes('CENTPOS_YEAR')) featureCode = 'possify_yearly_plan';
+      else if (orderId.includes('POSSIFY_MONT') || orderId.includes('CENTPOS_MONT') || orderId.includes('MONTHLY_PLAN')) featureCode = 'possify_monthly_plan';
       else if (orderId.includes('MULTI_TIER') || orderId.includes('TIER')) featureCode = 'multi_tier_pricing';
       else if (orderId.includes('TABLE_MANAGE') || orderId.includes('TABLE_MGMT') || orderId.includes('MEJA')) featureCode = 'table_management';
       else if (orderId.includes('KITCHEN_DISP') || orderId.includes('KITCHEN') || orderId.includes('KDS')) featureCode = 'kitchen_display';

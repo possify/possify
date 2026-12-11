@@ -54,8 +54,8 @@ export interface CentCmsPublicConfig {
 }
 
 const DEFAULT_CMS_API_URL = 'https://cent-cms.vercel.app';
-const DEFAULT_APP_SLUG = 'centpos';
-const DEFAULT_APP_KEY = 'ck_live_centpos_9921a8b';
+const DEFAULT_APP_SLUG = 'possify';
+const DEFAULT_APP_KEY = 'ck_live_possify_9921a8b';
 
 export function getCentCmsSettings() {
   const rawSupabaseUrl = (process.env.CENT_CMS_SUPABASE_URL || '').trim();

@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const storeCode = String(body.storeCode || '').trim();
-    const storeName = String(body.storeName || storeCode || 'CentPOS Store').trim();
+    const storeName = String(body.storeName || storeCode || 'Possify Store').trim();
     const ownerEmail = String(body.ownerEmail || '').trim();
     const addonCode = String(body.addonCode || '').trim();
     const addonName = String(body.addonName || addonCode).trim();

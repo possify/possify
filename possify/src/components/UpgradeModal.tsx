@@ -46,7 +46,7 @@ const ADDON_DURATION_OPTIONS = [
 ] as const;
 
 const createMidtransOrderId = (code: string) =>
-  `CENTPOS-${code.toUpperCase().slice(0, 12)}-${Date.now()}`;
+  `POSSIFY-${code.toUpperCase().slice(0, 12)}-${Date.now()}`;
 
 interface UpgradeModalProps {
   isOpen: boolean;
@@ -816,7 +816,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                     type="text"
                     value={manualOrderId}
                     onChange={(e) => setManualOrderId(e.target.value)}
-                    placeholder={`Contoh: CENTPOS-${featureCode.toUpperCase().slice(0, 12)}-...`}
+                    placeholder={`Contoh: POSSIFY-${featureCode.toUpperCase().slice(0, 12)}-...`}
                     className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                   <button
@@ -824,10 +824,13 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                     disabled={isCheckingStatus || !manualOrderId.trim() || !isOnline}
                     onClick={async () => {
                       const trimmed = manualOrderId.trim();
-                      const expectedPrefix = `CENTPOS-${featureCode.toUpperCase().slice(0, 12)}-`;
+                      const expectedPrefix = `POSSIFY-${featureCode.toUpperCase().slice(0, 12)}-`;
+                      const legacyPrefix = `CENTPOS-${featureCode.toUpperCase().slice(0, 12)}-`;
+                      const upper = trimmed.toUpperCase();
                       if (
-                        trimmed.toUpperCase().startsWith('CENTPOS-') &&
-                        !trimmed.toUpperCase().startsWith(expectedPrefix)
+                        (upper.startsWith('POSSIFY-') || upper.startsWith('CENTPOS-')) &&
+                        !upper.startsWith(expectedPrefix) &&
+                        !upper.startsWith(legacyPrefix)
                       ) {
                         setErrorMessage(
                           `Order ID tersebut bukan untuk modul ini (harus berawalan ${expectedPrefix}).`

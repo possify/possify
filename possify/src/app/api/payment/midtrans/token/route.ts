@@ -105,7 +105,7 @@ export async function POST(req: Request) {
       : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
 
     const finalOrderId =
-      orderId || `CENTPOS-${targetFeatureCode.toUpperCase().slice(0, 12)}-${Date.now()}`;
+      orderId || `POSSIFY-${targetFeatureCode.toUpperCase().slice(0, 12)}-${Date.now()}`;
     const getFallbackPrice = (code: string) => {
       const sub = getSubscriptionPlan(code);
       if (sub) return sub.defaultPrice;
@@ -214,8 +214,8 @@ export async function POST(req: Request) {
       item_details: itemDetails,
       custom_field1: targetCodes.join(',').slice(0, 100),
       customer_details: {
-        first_name: storeName || 'Pelanggan CentPOS',
-        email: customerEmail || 'owner@centpos.app',
+        first_name: storeName || 'Pelanggan Possify',
+        email: customerEmail || 'owner@possify.app',
         phone: customerPhone || '081234567890',
       },
     };
