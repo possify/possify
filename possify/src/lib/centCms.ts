@@ -53,7 +53,7 @@ export interface CentCmsPublicConfig {
   features?: CentCmsFeature[];
 }
 
-const DEFAULT_CMS_API_URL = 'https://cent-cms.vercel.app';
+const DEFAULT_CMS_API_URL = 'https://possify-cms.vercel.app';
 const DEFAULT_APP_SLUG = 'possify';
 const DEFAULT_APP_KEY = 'ck_live_possify_9921a8b';
 
