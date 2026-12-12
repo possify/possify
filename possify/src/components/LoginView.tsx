@@ -822,10 +822,6 @@ export const LoginView: React.FC<LoginViewProps> = ({ settings, onLogin }) => {
         {/* Header Toko */}
         <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 p-6 text-white text-center relative overflow-hidden">
           <div className="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
-          
-          <div className="w-14 h-14 bg-white/20 backdrop-blur-md rounded-2xl mx-auto flex items-center justify-center text-white font-bold text-2xl mb-3 shadow-inner border border-white/20">
-            CP
-          </div>
 
           <h1 className="text-xl font-bold tracking-tight">Possify</h1>
           <p className="text-emerald-100 text-xs mt-1 flex items-center justify-center gap-1.5">
